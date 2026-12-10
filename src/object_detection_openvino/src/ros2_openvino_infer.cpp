@@ -124,7 +124,7 @@ std::vector<ROS2OpenvinoInfer::Light> ROS2OpenvinoInfer::infer(
     std::vector<cv::Rect> boxes;
     std::vector<ROS2OpenvinoInfer::Light> Lights;
     std::vector<int> nms_result;
-    const ov::Tensor &outputTensor = this->infer_requests_[CURR].get_output_tensor(0);
+    ov::Tensor outputTensor = this->infer_requests_[CURR].get_output_tensor(0);
 
     ov::Shape outputShape = outputTensor.get_shape();
     auto *outputData = outputTensor.data<float>();

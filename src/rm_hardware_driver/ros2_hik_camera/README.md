@@ -41,19 +41,26 @@ WSL2通过USBIPD虚拟化USB设备，存在严重的性能瓶颈：
 ./scripts/test_wsl2_usb_performance.sh
 ```
 
-## 安装HIKVision SDK
+## 随包安装 HIKVision SDK
 
-1. 确保HIKVision MVS SDK已安装在系统中
-2. SDK头文件已包含在 `include/ros2_hik_camera/inc/` 目录中
-3. SDK库文件位于 `/opt/MVS/lib/64` (64位系统) 或 `/opt/MVS/lib/32` (32位系统)
-4. 如果SDK库安装在其他位置，请修改 `CMakeLists.txt` 中的 `HIK_SDK_DIR` 变量
+仓库自带 x86_64 版 HIKVision MVS SDK 4.6.1.3。头文件位于 `include/ros2_hik_camera/inc/`，运行库和配套文件位于 `hiksdk/lib/64/`。默认构建使用这份 SDK，并把运行库和配套文件随相机包装到 `lib/ros2_hik_camera/hiksdk/`。
+
+使用系统 SDK 时，可以传入 `--cmake-args -DHIK_SDK_DIR=/opt/MVS`，或者用 `-DHIK_SDK_LIBRARY=/完整路径/libMvCameraControl.so` 指定库文件。切换 SDK 时加 `--cmake-clean-cache` 以清除上次记录的路径。选择外部 SDK 时，目标机需要能加载该 SDK。
 
 ## 编译
 
 ```bash
 cd ~/Dart_2026_ws
-colcon build --packages-select ros2_hik_camera
+colcon build --symlink-install --packages-select ros2_hik_camera
 source install/setup.bash
+```
+
+在 x86_64 NUC 上从源码构建时，使用上面的命令即可。需要从构建机复制安装产物时，使用普通安装生成可复制的目录，并把 `install_nuc/` 整体复制到目标机。目标机仍需提供兼容的 ROS 2、OpenCV 和系统库，无需单独安装 MVS。
+
+```bash
+colcon build --build-base build_nuc --install-base install_nuc \
+  --packages-select ros2_hik_camera
+source install_nuc/setup.bash
 ```
 
 ## 使用方法

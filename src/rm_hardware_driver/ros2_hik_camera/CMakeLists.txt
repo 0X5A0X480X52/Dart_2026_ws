@@ -24,6 +24,24 @@ find_package(image_transport REQUIRED)
 find_package(camera_info_manager REQUIRED)
 find_package(OpenCV REQUIRED)
 
+# Locate the SDK library at configure time so missing files fail before compilation.
+set(bundled_hik_sdk_dir "${CMAKE_CURRENT_SOURCE_DIR}/hiksdk")
+set(HIK_SDK_DIR "${bundled_hik_sdk_dir}" CACHE PATH "Path to HIKVision SDK")
+if(NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^x86_64$")
+  message(FATAL_ERROR "Unsupported system architecture: ${CMAKE_SYSTEM_PROCESSOR}")
+endif()
+
+find_library(HIK_SDK_LIBRARY NAMES MvCameraControl
+  PATHS "${HIK_SDK_DIR}/lib/64"
+  NO_DEFAULT_PATH
+)
+if(NOT HIK_SDK_LIBRARY OR IS_DIRECTORY "${HIK_SDK_LIBRARY}" OR
+   NOT EXISTS "${HIK_SDK_LIBRARY}")
+  message(FATAL_ERROR
+    "libMvCameraControl.so was not found. Set HIK_SDK_DIR to the MVS SDK root "
+    "(with lib/64), or set HIK_SDK_LIBRARY to the full path to libMvCameraControl.so.")
+endif()
+
 ###########
 ## Build ##
 ###########
@@ -44,17 +62,8 @@ target_include_directories(${PROJECT_NAME} PUBLIC
   ${CMAKE_CURRENT_SOURCE_DIR}/include/ros2_hik_camera/inc
 )
 
-# HIKVision SDK library path
-set(HIK_SDK_DIR /opt/MVS CACHE PATH "Path to HIKVision SDK")
-
-if(CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64")
-  target_link_directories(${PROJECT_NAME} PUBLIC ${HIK_SDK_DIR}/lib/64)
-else()
-  message(FATAL_ERROR "Unsupported host system architecture: ${CMAKE_SYSTEM_PROCESSOR}!")
-endif()
-
 target_link_libraries(${PROJECT_NAME}
-  MvCameraControl
+  "${HIK_SDK_LIBRARY}"
   ${OpenCV_LIBS}
 )
 
@@ -86,6 +95,19 @@ endif()
 #############
 ## Install ##
 #############
+
+get_filename_component(hik_sdk_library_real "${HIK_SDK_LIBRARY}" REALPATH)
+get_filename_component(bundled_hik_sdk_library_real
+  "${bundled_hik_sdk_dir}/lib/64/libMvCameraControl.so" REALPATH)
+if(hik_sdk_library_real STREQUAL bundled_hik_sdk_library_real)
+  set(hik_sdk_install_dir lib/${PROJECT_NAME}/hiksdk)
+  set_target_properties(${PROJECT_NAME} PROPERTIES
+    INSTALL_RPATH "$ORIGIN/${PROJECT_NAME}/hiksdk"
+  )
+  install(DIRECTORY "${bundled_hik_sdk_dir}/lib/64/"
+    DESTINATION "${hik_sdk_install_dir}"
+  )
+endif()
 
 install(TARGETS ${PROJECT_NAME}
   ARCHIVE DESTINATION lib

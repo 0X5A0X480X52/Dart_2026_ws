@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.10)
 project(object_detection_openvino)
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
@@ -18,16 +18,12 @@ find_package(cv_bridge REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(image_transport REQUIRED)
 find_package(OpenCV REQUIRED)
-find_package(PkgConfig REQUIRED)
-
-# Find OpenVINO - use direct library linking instead of pkg-config
-find_library(OPENVINO_LIB openvino REQUIRED)
+find_package(OpenVINO CONFIG REQUIRED COMPONENTS Runtime PATHS /usr/local/runtime)
 
 # Include directories
 include_directories(
   include
   ${OpenCV_INCLUDE_DIRS}
-  /usr/include/openvino
 )
 
 # Add executable for ROS2 node
@@ -39,10 +35,8 @@ add_executable(object_detection_openvino_node
 # Link libraries
 target_link_libraries(object_detection_openvino_node
   ${OpenCV_LIBS}
-  ${OPENVINO_LIB}
+  openvino::runtime
 )
-
-# Add compile definitions (removed pkg-config specific flags)
 
 # Specify dependencies for ament
 ament_target_dependencies(object_detection_openvino_node
