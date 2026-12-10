@@ -17,11 +17,9 @@
 #define RM_UTILS_LOGGER_LOGGER_IMPL_HPP_
 
 // std
-#include <array>
 #include <memory>
-#include <stdexcept>
+#include <mutex>
 #include <string>
-#include <unordered_map>
 
 // fmt
 #include <fmt/color.h>

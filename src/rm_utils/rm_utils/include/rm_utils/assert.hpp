@@ -16,8 +16,9 @@
 #ifndef RM_UTILS_ASSERT_HPP_
 #define RM_UTILS_ASSERT_HPP_
 
-#include <iostream>
-#include <sstream>
+#include <cstdlib>  // IWYU pragma: keep
+#include <iostream>  // IWYU pragma: keep
+#include <sstream>  // IWYU pragma: keep
 
 #define FYT_ASSERT(condition)                            \
   do {                                                   \

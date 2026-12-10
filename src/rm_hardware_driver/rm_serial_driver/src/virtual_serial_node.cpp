@@ -18,11 +18,14 @@
 #include <thread>
 #include <random>
 
-#include "rclcpp/rclcpp.hpp"
-#include "rm_interfaces/msg/target3_d_array.hpp"
-#include "rm_interfaces/msg/visual_input_data.hpp"
-#include "rm_interfaces/msg/visual_display_data.hpp"
-#include "rm_interfaces/srv/get_desired_pos_x.hpp"
+#include "rcl_interfaces/srv/set_parameters.hpp"  // IWYU pragma: keep
+#include "rclcpp/executors.hpp"
+#include "rclcpp/node.hpp"
+#include "rclcpp/utilities.hpp"
+#include "rm_interfaces/msg/target3_d_array.hpp"  // IWYU pragma: keep
+#include "rm_interfaces/msg/visual_input_data.hpp"  // IWYU pragma: keep
+#include "rm_interfaces/msg/visual_display_data.hpp"  // IWYU pragma: keep
+#include "rm_interfaces/srv/get_desired_pos_x.hpp"  // IWYU pragma: keep
 #include "../include/serial_struct/serial_struct.hpp"
 
 class VirtualSerialNode : public rclcpp::Node {

@@ -59,7 +59,7 @@ ROS2OpenvinoInfer::ROS2OpenvinoInfer(
 std::vector<ROS2OpenvinoInfer::Light> ROS2OpenvinoInfer::infer(
     cv::Mat& src, 
     const cv::Size2d& dst_size, 
-    const int& my_color, 
+    const int&,
     const bool& startup)
 {
     // Guard against config/model mismatch. The provided resize target must

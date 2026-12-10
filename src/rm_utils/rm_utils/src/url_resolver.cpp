@@ -22,7 +22,6 @@
 
 #include "ament_index_cpp/get_package_share_directory.hpp"
 #include "rcpputils/env.hpp"
-#include "rcpputils/filesystem_helper.hpp"
 
 namespace fyt::utils {
 std::filesystem::path URLResolver::getResolvedPath(const std::string &url) {

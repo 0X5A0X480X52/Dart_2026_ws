@@ -16,27 +16,30 @@
 #ifndef RM_UTILS_LOGGER_EXCEPTION_HPP_
 #define RM_UTILS_LOGGER_EXCEPTION_HPP_
 
+#include <exception>
+#include <string>
+#include <string_view>
+
 #include <fmt/format.h>
 
 namespace fyt::logger {
 class LoggerNotFoundError : public std::exception {
 public:
-  explicit LoggerNotFoundError(std::string_view name) {
-    msg = fmt::format("Logger {} Not Found", name);
-  }
-  const char *what() const noexcept override { return msg.data(); }
+  explicit LoggerNotFoundError(std::string_view name)
+  : msg(fmt::format("Logger {} Not Found", name)) {}
+  const char *what() const noexcept override { return msg.c_str(); }
 
 private:
-  std::string_view msg;
+  std::string msg;
 };
 
 class WriteError : public std::exception {
 public:
-  explicit WriteError(std::string_view name) { msg = fmt::format("Write to {} Error", name); }
-  const char *what() const noexcept override { return msg.data(); }
+  explicit WriteError(std::string_view name) : msg(fmt::format("Write to {} Error", name)) {}
+  const char *what() const noexcept override { return msg.c_str(); }
 
 private:
-  std::string_view msg;
+  std::string msg;
 };
 
 }  // namespace fyt::logger

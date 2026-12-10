@@ -1,5 +1,6 @@
 #include <openvino/openvino.hpp>
 #include <opencv2/opencv.hpp>
+#include <cstddef>
 #include <iostream>
 
 int main() {
@@ -73,7 +74,7 @@ int main() {
         
         // Print first few values
         std::cout << "First detection values (first 27 floats):" << std::endl;
-        for (int i = 0; i < 27 && i < output_shape[1] * output_shape[2]; i++) {
+        for (std::size_t i = 0; i < 27 && i < output_shape[1] * output_shape[2]; i++) {
             std::cout << "  [" << i << "]: " << output_data[i] << std::endl;
         }
         

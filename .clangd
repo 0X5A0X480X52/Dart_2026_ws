@@ -1,0 +1,22 @@
+CompileFlags:
+  CompilationDatabase: build
+---
+If:
+  PathMatch: src/rm_hardware_driver/(ros2_hik_camera/include/ros2_hik_camera/inc|ros2_mindvision_camera/mvsdk/include)/.*
+Diagnostics:
+  Includes:
+    IgnoreHeader: ['MvErrorDefine\.h', 'CameraStatus\.h']
+---
+If:
+  PathMatch: src/rm_hardware_driver/ros2_mindvision_camera/mvsdk/include/.*
+Diagnostics:
+  ClangTidy:
+    # These SDK declarations must match the vendor's binary interface.
+    Remove: [performance-enum-size, readability-identifier-naming]
+---
+If:
+  PathMatch: src/rm_hardware_driver/rm_serial_driver/include/serial_struct/serial_struct\.hpp
+Diagnostics:
+  # Both push directives are paired with a pop in the full header. clangd
+  # sees the first push on its own when building the preamble.
+  Suppress: [-Wpragma-pack]

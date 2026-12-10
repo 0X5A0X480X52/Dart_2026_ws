@@ -16,9 +16,7 @@
 #define RM_UTILS_MANUAL_COMPENSATOR_HPP_
 
 #include <vector>
-#include <algorithm>
 #include <string>
-#include <sstream>
 
 namespace fyt {
   constexpr std::size_t NORMAL_STR_NUM = 6;

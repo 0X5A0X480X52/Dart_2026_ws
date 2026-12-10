@@ -1,4 +1,9 @@
 #include "combined_models/IMM_CV_CA_CS_Singer_3Dim.h"
+
+#include "basic_models/CV_KF.h"
+#include "basic_models/CA_KF.h"
+#include "basic_models/CS_KF.h"
+#include "basic_models/Singer_KF.h"
 #include <iostream>
 
 IMM_CV_CA_CS_Singer_3Dim::IMM_CV_CA_CS_Singer_3Dim(double T, int X_len, const Eigen::MatrixXd& H, const Eigen::MatrixXd& transformRateMat, const Eigen::VectorXd& X_0, const Eigen::MatrixXd& R) {

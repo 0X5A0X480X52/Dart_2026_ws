@@ -1,9 +1,6 @@
 #ifndef SERIAL_STRUCT_HPP
 #define SERIAL_STRUCT_HPP
 
-#include <string>
-#include "rm_interfaces/msg/target3_d.hpp"
-
 #pragma pack(push, 1)
 struct SerialSendData {
     // 目标距离

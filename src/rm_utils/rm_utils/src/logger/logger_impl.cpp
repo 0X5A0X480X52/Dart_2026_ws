@@ -18,7 +18,6 @@
 #include <chrono>
 #include <iomanip>
 #include <string>
-#include <utility>
 
 #include "rm_utils/logger/impl/global_mutex.hpp"
 #include "rm_utils/logger/types.hpp"

@@ -1,6 +1,5 @@
 #include "basic_models/CS_KF.h"
 #include <cmath>
-#include <iostream>
 
 CS_KF::CS_KF(double T, double a, double A_max, int Dim, const Eigen::MatrixXd& R) 
     : Models() {

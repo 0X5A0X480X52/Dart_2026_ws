@@ -18,9 +18,7 @@
 
 // std
 #include <memory>
-#include <thread>
 #include <mutex>
-#include <chrono>
 #include <climits>
 // ros2
 #include <tf2_ros/transform_broadcaster.h>
@@ -30,15 +28,14 @@
 #include <rclcpp/rclcpp.hpp>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
 // project
-#include "fixed_packet/fixed_packet_tool.hpp"
 #include "protocol/dart_protocol.hpp"
-#include "protocol/protocol_factory.hpp"
 
-#include "rm_interfaces/srv/get_desired_pos_x.hpp"
-#include "rm_interfaces/msg/visual_input_data.hpp"
-#include "rm_interfaces/msg/visual_display_data.hpp"
-#include "rm_interfaces/msg/target2_d_array.hpp"
-#include "rm_interfaces/msg/target2_d.hpp"
+#include "rm_interfaces/srv/get_desired_pos_x.hpp"  // IWYU pragma: keep
+#include "rm_interfaces/msg/visual_input_data.hpp"  // IWYU pragma: keep
+#include "rm_interfaces/msg/visual_display_data.hpp"  // IWYU pragma: keep
+#include "rm_interfaces/msg/target2_d_array.hpp"  // IWYU pragma: keep
+#include "rm_interfaces/msg/target2_d.hpp"  // IWYU pragma: keep
+#include "rm_interfaces/msg/target3_d_array.hpp"  // IWYU pragma: keep
 
 // Node wrapper for SerialDriver
 // Implementing secondary development through the Protocol class

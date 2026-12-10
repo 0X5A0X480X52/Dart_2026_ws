@@ -18,7 +18,6 @@
 
 #include "transporter/uart_transporter.hpp"
 // System
-#include <errno.h>  /*错误号定义*/
 #include <fcntl.h>  /*文件控制定义*/
 #include <stdio.h>  /*标准输入输出定义*/
 #include <stdlib.h> /*标准函数库定义*/

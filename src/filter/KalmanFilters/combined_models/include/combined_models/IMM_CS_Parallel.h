@@ -2,7 +2,6 @@
 #define IMM_CS_Parallel_H
 
 #include "combined_models/IMM.h"
-#include "basic_models/CS_KF.h"
 
 class IMM_CS_Parallel : public IMM {
 public:

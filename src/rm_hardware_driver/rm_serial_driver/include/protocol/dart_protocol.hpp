@@ -17,18 +17,13 @@
 #define SERIAL_DRIVER_PROTOCOL_HPP_
 
 // std
-#include <memory>
 #include <string>
 #include <string_view>
 // ros2
 #include <geometry_msgs/msg/twist.hpp>
 #include <rclcpp/rclcpp.hpp>
 // project
-// #include <rm_interfaces/msg/target3_d_array.hpp>
-#include "rm_interfaces/msg/target3_d_array.hpp"
-#include "../fixed_packet/fixed_packet.hpp"
 #include "../fixed_packet/fixed_packet_tool.hpp"
-#include "transporter/uart_transporter.hpp"
 #include "../serial_struct/serial_struct.hpp"
 
 // typedef enum : unsigned char { Fire = 0x01, NotFire = 0x00 } FireState;

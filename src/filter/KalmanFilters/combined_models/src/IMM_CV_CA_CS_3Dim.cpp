@@ -1,48 +1,42 @@
 #include "combined_models/IMM_CV_CA_CS_3Dim.h"
+
+#include "basic_models/CV_KF.h"
+#include "basic_models/CA_KF.h"
+#include "basic_models/CS_KF.h"
 #include <iostream>
 
-IMM_CV_CA_CS_3Dim::IMM_CV_CA_CS_3Dim() {
-    double T = 1.0;
-    Eigen::MatrixXd R(3, 3);
-    R << 0.5, 0.001, 0.001,
-        0.001, 0.5, 0.001,
-        0.001, 0.001, 0.5;
-    Eigen::VectorXd X_0(9);
-    X_0.setZero();
-    
-    IMM_CV_CA_CS_3Dim(T, X_0, R);
+namespace {
+Eigen::MatrixXd positionObservationMatrix() {
+    Eigen::MatrixXd matrix = Eigen::MatrixXd::Zero(3, 9);
+    matrix(0, 0) = 1;
+    matrix(1, 3) = 1;
+    matrix(2, 6) = 1;
+    return matrix;
+}
+}  // namespace
+
+IMM_CV_CA_CS_3Dim::IMM_CV_CA_CS_3Dim()
+    : IMM_CV_CA_CS_3Dim(1.0, Eigen::VectorXd::Zero(9),
+                        (Eigen::Matrix3d() << 0.5, 0.001, 0.001,
+                                              0.001, 0.5, 0.001,
+                                              0.001, 0.001, 0.5).finished()) {
     std::cout << "IMM_CV_CA_CS_3Dim init 01" << std::endl;
 }
 
-IMM_CV_CA_CS_3Dim::IMM_CV_CA_CS_3Dim( const Eigen::VectorXd& X_0 ) {
-    double T = 0.01;
-    Eigen::MatrixXd R(3, 3);
-    R << 0.005, 0.001, 0.001, 0.001, 0.005, 0.001, 0.001, 0.001, 0.005;
-    
-    IMM_CV_CA_CS_3Dim(T, X_0, R);
+IMM_CV_CA_CS_3Dim::IMM_CV_CA_CS_3Dim(const Eigen::VectorXd& X_0)
+    : IMM_CV_CA_CS_3Dim(0.01, X_0,
+                        (Eigen::Matrix3d() << 0.005, 0.001, 0.001,
+                                              0.001, 0.005, 0.001,
+                                              0.001, 0.001, 0.005).finished()) {
     std::cout << "IMM_CV_CA_CS_3Dim init 01" << std::endl;
 }
 
-IMM_CV_CA_CS_3Dim::IMM_CV_CA_CS_3Dim( double T, const Eigen::VectorXd& X_0, const Eigen::MatrixXd& R) {
-
-    int X_len = 9;
-    assert(X_0.size() == X_len && "X_0 must be of size 9");
-    assert(R.rows() == 3 && R.cols() == 3 && "R must be of size 3x3");
-
-    // 设置观测矩阵
-    Eigen::MatrixXd H(3,9);
-    H.setZero();
-    H(0,0) = 1;
-    H(1,3) = 1;
-    H(2,6) = 1;
-
-    // 设置模型转换概率矩阵
-    Eigen::MatrixXd transformRateMat(3,3);
-    transformRateMat << 0.60, 0.20, 0.20,
-                        0.20, 0.60, 0.20,
-                        0.20, 0.20, 0.60;
-
-    IMM_CV_CA_CS_3Dim(T, X_len, H, transformRateMat, X_0, R);
+IMM_CV_CA_CS_3Dim::IMM_CV_CA_CS_3Dim(double T, const Eigen::VectorXd& X_0, const Eigen::MatrixXd& R)
+    : IMM_CV_CA_CS_3Dim(T, 9, positionObservationMatrix(),
+                        (Eigen::Matrix3d() << 0.60, 0.20, 0.20,
+                                              0.20, 0.60, 0.20,
+                                              0.20, 0.20, 0.60).finished(),
+                        X_0, R) {
     std::cout << "IMM_CV_CA_CS_3Dim init 02" << std::endl;
 }
 

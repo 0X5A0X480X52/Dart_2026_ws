@@ -1,5 +1,8 @@
 #include "resize_image_raw/resize_node.hpp"
-#include "rclcpp/rclcpp.hpp"
+#include <memory>
+
+#include "rclcpp/executors.hpp"
+#include "rclcpp/utilities.hpp"
 
 int main(int argc, char * argv[])
 {

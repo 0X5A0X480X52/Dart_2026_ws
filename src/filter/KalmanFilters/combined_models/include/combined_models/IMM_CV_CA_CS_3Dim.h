@@ -2,9 +2,6 @@
 #define IMM_CV_CA_CS_3Dim_H
 
 #include "combined_models/IMM.h"
-#include "basic_models/CV_KF.h"
-#include "basic_models/CA_KF.h"
-#include "basic_models/CS_KF.h"
 
 class IMM_CV_CA_CS_3Dim : public IMM {
 public:

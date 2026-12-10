@@ -1,5 +1,7 @@
 #include "resize_image_raw/resize_node.hpp"
 
+#include "cv_bridge/cv_bridge.h"
+
 namespace resize_image_raw
 {
 

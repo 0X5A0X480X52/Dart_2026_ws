@@ -15,6 +15,9 @@
 
 #include "protocol/dart_protocol.hpp"
 
+#include "fixed_packet/fixed_packet.hpp"
+#include "transporter/uart_transporter.hpp"
+
 Protocol::Protocol(std::string_view port_name, bool enable_data_print) {
   FYT_INFO("serial_driver_node", "Creating UART transporter for port: {}", port_name);
   auto uart_transporter = std::make_shared<UartTransporter>(std::string(port_name));

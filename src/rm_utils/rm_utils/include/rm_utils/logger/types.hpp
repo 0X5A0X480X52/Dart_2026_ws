@@ -17,11 +17,7 @@
 #define RM_UTILS_LOGGER_TYPES_HPP_
 
 // std
-#include <algorithm>
 #include <cstdint>
-#include <exception>
-#include <mutex>
-#include <unordered_map>
 
 // fmt
 #include <fmt/color.h>

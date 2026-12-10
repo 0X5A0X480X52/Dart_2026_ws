@@ -20,14 +20,14 @@ public:
      * @brief 预测下一时刻的状态。
      * @return 预测的状态矩阵。
      */
-    Eigen::MatrixXd predict() const;
+    Eigen::MatrixXd predict() const override;
 
     /**
          * @brief 预测未来 N 时刻的状态。
          * @param N 未来时刻数。
          * @return 预测的状态矩阵。
          */
-    Eigen::MatrixXd predict(int N) const;
+    Eigen::MatrixXd predict(int N) const override;
 
 protected:
     std::vector<Models*> modelList;

@@ -59,10 +59,14 @@ sudo apt install ros-humble-image-pipeline
 ## 构建并运行
 
 ```bash
-colcon build --symlink-install
+colcon build --symlink-install --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 source install/setup.bash
 ros2 launch rm_bringup bringup.launch.py
 ```
+
+### clangd
+
+从工作空间根目录打开项目。上面的构建命令会让 colcon 汇总各包的编译命令到 `build/compile_commands.json`。根目录的 `.clangd` 会让 clangd 从该数据库读取各包的头文件路径、宏定义和 C++ 标准。修改 CMake 编译目标后，重新运行构建命令即可更新数据库。
 
 ## 使用 `foxglove` 可视化
 

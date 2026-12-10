@@ -1,5 +1,8 @@
 #include "combined_models/IMM_CV_CA_CTRV.h"
-#include <iostream>
+
+#include "basic_models/CV_KF.h"
+#include "basic_models/CA_KF.h"
+#include "basic_models/CTRV_EKF.h"
 
 IMM_CV_CA_CTRV::IMM_CV_CA_CTRV(double T, int X_len, const Eigen::MatrixXd& H, const Eigen::MatrixXd& transformRateMat, const Eigen::VectorXd& X_0, const Eigen::MatrixXd& R) {
     int Dim = 2;
